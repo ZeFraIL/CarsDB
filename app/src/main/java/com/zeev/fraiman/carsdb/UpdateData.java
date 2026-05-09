@@ -2,7 +2,6 @@ package com.zeev.fraiman.carsdb;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.content.ContentValues;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.view.View;
@@ -15,9 +14,8 @@ public class UpdateData extends AppCompatActivity {
     RadioButton rbCompany, rbModel, rbYear, rbPrice;
     EditText etOld, etNew;
     Button bUpdate;
-    String stOld="", stNew="", forUpdate="", fieldUpdate="";
+    String stOld = "", stNew = "", fieldUpdate = "";
     HelperDB hlp;
-    SQLiteDatabase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,30 +31,18 @@ public class UpdateData extends AppCompatActivity {
                 stNew=etNew.getText().toString();
 
                 if (rbCompany.isChecked()) {
-                    forUpdate = HelperDB.COMPANY + "=?";
-                    fieldUpdate=HelperDB.COMPANY;
-                }
-                if (rbModel.isChecked()) {
-                    forUpdate = HelperDB.MODEL + "=?";
-                    fieldUpdate=HelperDB.MODEL;
-                }
-                if (rbYear.isChecked()) {
-                    forUpdate = HelperDB.YEAR + "=?";
-                    fieldUpdate=HelperDB.YEAR;
-                }
-                if (rbPrice.isChecked()) {
-                    forUpdate = HelperDB.PRICE + "=?";
-                    fieldUpdate=HelperDB.PRICE;
+                    fieldUpdate = HelperDB.COMPANY;
+                } else if (rbModel.isChecked()) {
+                    fieldUpdate = HelperDB.MODEL;
+                } else if (rbYear.isChecked()) {
+                    fieldUpdate = HelperDB.YEAR;
+                } else if (rbPrice.isChecked()) {
+                    fieldUpdate = HelperDB.PRICE;
                 }
 
-                ContentValues cv=new ContentValues();
-                cv.put(fieldUpdate,stNew);
-
-                String[] whatUpdate=new String[]{stOld};
-
-                db=hlp.getWritableDatabase();
-                db.update(HelperDB.TABLE_CARS, cv, forUpdate, whatUpdate);
-                db.close();
+                if (!fieldUpdate.isEmpty()) {
+                    hlp.updateCarField(stOld, stNew, fieldUpdate);
+                }
 
                 etNew.setText("");
                 etOld.setText("");

@@ -22,10 +22,8 @@ import java.util.ArrayList;
 public class ViewData extends AppCompatActivity {
 
     HelperDB helperDB;
-    SQLiteDatabase db;
 
     ListView lvCars;
-    Car car;
     ArrayList<Car> alCars;
     ArrayList<String> info;
     ArrayAdapter<String> adapter;
@@ -39,40 +37,15 @@ public class ViewData extends AppCompatActivity {
     }
 
     public void viewAll(View view) {
-        alCars=new ArrayList<>();
-        helperDB=new HelperDB(getApplicationContext());
-        info=new ArrayList<>();
-        db=helperDB.getReadableDatabase();
-        Cursor cursor=db.query(HelperDB.TABLE_CARS,null,null,null,
-                null,null,null);
-        cursor.moveToFirst();
-        while (!cursor.isAfterLast())  {
-            int indexCompany=cursor.getColumnIndex(helperDB.COMPANY);
-            int indexModel=cursor.getColumnIndex(helperDB.MODEL);
-            int indexCode=cursor.getColumnIndex(helperDB.CODE);
-            int indexPrice=cursor.getColumnIndex(helperDB.PRICE);
-            int indexYear=cursor.getColumnIndex(helperDB.YEAR);
-            car=new Car("","","",0,0);
-            car.setCode(cursor.getString(indexCode));
-            car.setCompany(cursor.getString(indexCompany));
-            car.setModel(cursor.getString(indexModel));
-            car.setYear(cursor.getInt(indexYear));
-            car.setPrice(cursor.getInt(indexPrice));
-            alCars.add(car);
-            info.add(car.getCode());
-            cursor.moveToNext();
-        }
-        db.close();
-        adapter=new ArrayAdapter<>(ViewData.this,
-                android.R.layout.simple_list_item_1,
-                info);
-        lvCars.setAdapter(adapter);
+        helperDB = new HelperDB(this);
+        alCars = helperDB.allData();
+        info = new ArrayList<>();
 
-        for (int i = 0; i < alCars.size(); i++) {
-            info.add(alCars.get(i).toString());
+        for (Car car : alCars) {
+            info.add(car.toString());
         }
-        adapter=new ArrayAdapter<>(getApplication(),
-                android.R.layout.simple_list_item_1, info);
+
+        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, info);
         lvCars.setAdapter(adapter);
 
         lvCars.setOnItemClickListener(new AdapterView.OnItemClickListener() {
@@ -90,29 +63,40 @@ public class ViewData extends AppCompatActivity {
                 adb.setNegativeButton("Delete this item", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-
+                        AlertDialog.Builder confirm = new AlertDialog.Builder(ViewData.this);
+                        confirm.setTitle("Удаление");
+                        confirm.setMessage("Вы уверены, что хотите удалить эту запись?");
+                        confirm.setPositiveButton("Да", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                helperDB.deleteByCode(alCars.get(position).getCode());
+                                viewAll(null); // Обновляем список
+                                Toast.makeText(ViewData.this, "Удалено", Toast.LENGTH_SHORT).show();
+                            }
+                        });
+                        confirm.setNegativeButton("Нет", null);
+                        confirm.show();
                     }
                 });
-                adb.setNeutralButton("Cancel", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-
-                    }
-                });
+                adb.setNeutralButton("Cancel", null);
                 adb.create().show();
             }
         });
     }
 
     public void byCompany(View view) {
-        AlertDialog.Builder adb=new AlertDialog.Builder(getApplicationContext());
+        AlertDialog.Builder adb = new AlertDialog.Builder(ViewData.this);
         adb.setTitle("Write company by query");
+        final EditText et = new EditText(this);
+        adb.setView(et);
         adb.setPositiveButton("Ok", new DialogInterface.OnClickListener() {
             @Override
             public void onClick(DialogInterface dialog, int which) {
-          //      String st=et.getText().toString();
+                String st = et.getText().toString();
+                // Здесь можно добавить логику поиска по компании
             }
         });
+        adb.setNegativeButton("Cancel", null);
         adb.create().show();
     }
 }

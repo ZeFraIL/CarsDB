@@ -11,6 +11,7 @@
         <activity android:name=".UpdateData"></activity>
         <activity android:name=".ViewData" />
         <activity android:name=".InsertCar" />
+        <activity android:name=".DeleteCarActivity" />
         <activity android:name=".Junction"
             android:exported="true">
             <intent-filter>
