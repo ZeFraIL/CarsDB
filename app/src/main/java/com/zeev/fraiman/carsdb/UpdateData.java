@@ -2,12 +2,14 @@ package com.zeev.fraiman.carsdb;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.RadioButton;
+import android.widget.Toast;
 
 public class UpdateData extends AppCompatActivity {
 
@@ -27,8 +29,9 @@ public class UpdateData extends AppCompatActivity {
         bUpdate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                stOld=etOld.getText().toString();
-                stNew=etNew.getText().toString();
+                stOld = etOld.getText().toString().trim();
+                stNew = etNew.getText().toString().trim();
+                fieldUpdate = "";
 
                 if (rbCompany.isChecked()) {
                     fieldUpdate = HelperDB.COMPANY;
@@ -40,12 +43,36 @@ public class UpdateData extends AppCompatActivity {
                     fieldUpdate = HelperDB.PRICE;
                 }
 
-                if (!fieldUpdate.isEmpty()) {
-                    hlp.updateCarField(stOld, stNew, fieldUpdate);
-                }
+                if (!fieldUpdate.isEmpty() && !stOld.isEmpty() && !stNew.isEmpty()) {
+                    final String oldVal = stOld;
+                    final String newVal = stNew;
+                    final String targetField = fieldUpdate;
 
-                etNew.setText("");
-                etOld.setText("");
+                    Handler mainHandler = new Handler(Looper.getMainLooper());
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            hlp.updateCarField(oldVal, newVal, targetField);
+
+                            mainHandler.post(new Runnable() {
+                                @Override
+                                public void run() {
+                                    etNew.setText("");
+                                    etOld.setText("");
+                                    Toast.makeText(UpdateData.this, "Data updated successfully", Toast.LENGTH_SHORT).show();
+
+                                    NotificationHelper.sendNotification(
+                                            UpdateData.this,
+                                            "Data Updated",
+                                            "Field " + targetField + " changed from \"" + oldVal + "\" to \"" + newVal + "\""
+                                    );
+                                }
+                            });
+                        }
+                    }).start();
+                } else {
+                    Toast.makeText(UpdateData.this, "Please fill in fields and select a criterion", Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }

@@ -2,8 +2,9 @@ package com.zeev.fraiman.carsdb;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -54,7 +55,7 @@ public class InsertCar extends AppCompatActivity {
         stPrice = etPrice.getText().toString().trim();
 
         if (stCompany.isEmpty() || stModel.isEmpty() || stYear.isEmpty() || stPrice.isEmpty()) {
-            Toast.makeText(this, "Пожалуйста, заполните все поля", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -62,7 +63,7 @@ public class InsertCar extends AppCompatActivity {
             caryear = Integer.parseInt(stYear);
             carprice = Double.parseDouble(stPrice);
         } catch (NumberFormatException e) {
-            Toast.makeText(this, "Год и цена должны быть числами", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Year and price must be numbers", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -74,15 +75,33 @@ public class InsertCar extends AppCompatActivity {
 
 
         car = new Car(stCode, stCompany, stModel, caryear, carprice);
-        hlp.addCar(car);
 
-        Toast.makeText(this, "" + car.toString(), Toast.LENGTH_SHORT).show();
+        Handler mainHandler = new Handler(Looper.getMainLooper());
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                hlp.addCar(car);
 
-        etCompany.setText("");
-        etModel.setText("");
-        etYear.setText("");
-        etPrice.setText("");
+                mainHandler.post(new Runnable() {
+                    @Override
+                    public void run() {
+                        Toast.makeText(InsertCar.this, "Finish" + car.toString(), Toast.LENGTH_SHORT).show();
 
-        Toast.makeText(this, "Ok, new car added", Toast.LENGTH_LONG).show();
+                        etCompany.setText("");
+                        etModel.setText("");
+                        etYear.setText("");
+                        etPrice.setText("");
+
+                        Toast.makeText(InsertCar.this, "Ok, new car added", Toast.LENGTH_LONG).show();
+
+                        NotificationHelper.sendNotification(
+                                InsertCar.this,
+                                "Car Added",
+                                "Car " + car.getCompany() + " " + car.getModel() + " saved successfully"
+                        );
+                    }
+                });
+            }
+        }).start();
     }
 }

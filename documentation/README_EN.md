@@ -25,9 +25,10 @@
 • Updating existing data by selected fields.  
 
 **Non-Functional Requirements:**
-• **Performance:** Fast access to local DB.  
+• **Performance:** Executing all SQLite database operations in background threads (`Thread`) to prevent blocking the UI thread.  
+• **Notifications:** System notifications in the Android status bar (`NotificationCompat`) after each DB operation.  
 • **Usability:** Intuitive menu (Junction).  
-• **Reliability:** Input validation, crash prevention.  
+• **Reliability:** Input validation, runtime permission handling (`POST_NOTIFICATIONS`), crash prevention.  
 
 ---
 
@@ -52,11 +53,15 @@
 
 ### 📌 Class: Junction
 **Role:** Main Menu.  
-**Responsibility:** Navigation between application modules.  
+**Responsibility:** Navigation between application modules, notification channel setup, and runtime permission requests (`POST_NOTIFICATIONS`).  
 
 ### 📌 Class: HelperDB
 **Role:** Data Layer.  
 **Responsibility:** Database creation, table management, CRUD operations using `SQLiteOpenHelper`. Uses `try-with-resources` for safety.
+
+### 📌 Class: NotificationHelper
+**Role:** Notification Helper Layer.  
+**Responsibility:** Creating `NotificationChannel` and dispatching status bar notifications upon background task completion.
 
 ### 📌 Class: Car
 **Role:** Model (Entity).  
@@ -79,7 +84,9 @@
 ---
 
 ## ⚙️ Threading
-• In this educational version, operations are performed on the Main Thread due to the small data volume.  
+• **Background Threads (`Thread`):** All SQLite read, write, update, and delete operations are performed in background threads (`new Thread(...)`) to keep the UI responsive.  
+• **UI Thread Switching (`Handler`):** Results are delivered back to the UI thread using `new Handler(Looper.getMainLooper()).post(Runnable)`.  
+• **System Notifications:** Upon completing each background DB task, a status bar notification is sent via `NotificationHelper`.  
 • **Leak Prevention:** Use of `try-with-resources` in `HelperDB`.
 
 ---

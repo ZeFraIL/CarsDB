@@ -3,6 +3,8 @@ package com.zeev.fraiman.carsdb;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -35,21 +37,31 @@ public class DeleteCarActivity extends AppCompatActivity {
         btnDeleteCar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // קבלת הטקסט (דגם הרכב) מתוך שדה הקלט והמרתו למחרוזת
-                String model = etCarModelToDelete.getText().toString();
+                final String model = etCarModelToDelete.getText().toString().trim();
 
-                // בדיקה האם המחרוזת אינה ריקה
                 if (!model.isEmpty()) {
-                    // ביצוע מחיקת הרכב ממסד הנתונים באמצעות המתודה deleteByModel
-                    helperDB.deleteByModel(model);
+                    Handler mainHandler = new Handler(Looper.getMainLooper());
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            helperDB.deleteByModel(model);
 
-                    // הצגת הודעה קופצת (Toast) למשתמש שהרכב נמחק בהצלחה
-                    Toast.makeText(DeleteCarActivity.this, "הרכב נמחק בהצלחה", Toast.LENGTH_SHORT).show();
+                            mainHandler.post(new Runnable() {
+                                @Override
+                                public void run() {
+                                    Toast.makeText(DeleteCarActivity.this, "הרכב נמחק בהצלחה", Toast.LENGTH_SHORT).show();
+                                    etCarModelToDelete.setText("");
 
-                    // ניקוי שדה הטקסט לאחר המחיקה
-                    etCarModelToDelete.setText("");
+                                    NotificationHelper.sendNotification(
+                                            DeleteCarActivity.this,
+                                            "Car Deleted",
+                                            "Car model \"" + model + "\" removed from database"
+                                    );
+                                }
+                            });
+                        }
+                    }).start();
                 } else {
-                    // אם השדה ריק, הצגת הודעה למשתמש שעליו להזין דגם
                     Toast.makeText(DeleteCarActivity.this, "אנא הכנס דגם רכב", Toast.LENGTH_SHORT).show();
                 }
             }
