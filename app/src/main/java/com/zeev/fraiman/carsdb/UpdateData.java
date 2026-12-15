@@ -13,11 +13,10 @@ import android.widget.Toast;
 
 public class UpdateData extends AppCompatActivity {
 
-    RadioButton rbCompany, rbModel, rbYear, rbPrice;
-    EditText etOld, etNew;
-    Button bUpdate;
-    String stOld = "", stNew = "", fieldUpdate = "";
-    HelperDB hlp;
+    private RadioButton rbCompany, rbModel, rbYear, rbPrice;
+    private EditText etOld, etNew;
+    private Button bUpdate;
+    private HelperDB hlp;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,9 +28,9 @@ public class UpdateData extends AppCompatActivity {
         bUpdate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                stOld = etOld.getText().toString().trim();
-                stNew = etNew.getText().toString().trim();
-                fieldUpdate = "";
+                String stOld = etOld.getText().toString().trim();
+                String stNew = etNew.getText().toString().trim();
+                String fieldUpdate = "";
 
                 if (rbCompany.isChecked()) {
                     fieldUpdate = HelperDB.COMPANY;
@@ -57,13 +56,15 @@ public class UpdateData extends AppCompatActivity {
                             mainHandler.post(new Runnable() {
                                 @Override
                                 public void run() {
+                                    if (isFinishing() || isDestroyed()) return;
+
                                     etNew.setText("");
                                     etOld.setText("");
-                                    Toast.makeText(UpdateData.this, "Data updated successfully", Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(UpdateData.this, R.string.msg_data_updated, Toast.LENGTH_SHORT).show();
 
                                     NotificationHelper.sendNotification(
                                             UpdateData.this,
-                                            "Data Updated",
+                                            getString(R.string.notif_data_updated_title),
                                             "Field " + targetField + " changed from \"" + oldVal + "\" to \"" + newVal + "\""
                                     );
                                 }
@@ -71,20 +72,20 @@ public class UpdateData extends AppCompatActivity {
                         }
                     }).start();
                 } else {
-                    Toast.makeText(UpdateData.this, "Please fill in fields and select a criterion", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(UpdateData.this, R.string.msg_fill_and_select_field, Toast.LENGTH_SHORT).show();
                 }
             }
         });
     }
 
     private void initElements() {
-        rbCompany=findViewById(R.id.rbCompany);
-        rbModel=findViewById(R.id.rbModel);
-        rbYear=findViewById(R.id.rbYear);
-        rbPrice=findViewById(R.id.rbPrice);
-        etOld=findViewById(R.id.etOld);
-        etNew=findViewById(R.id.etNew);
-        bUpdate=findViewById(R.id.bUpdate);
-        hlp=new HelperDB(UpdateData.this);
+        rbCompany = findViewById(R.id.rbCompany);
+        rbModel = findViewById(R.id.rbModel);
+        rbYear = findViewById(R.id.rbYear);
+        rbPrice = findViewById(R.id.rbPrice);
+        etOld = findViewById(R.id.etOld);
+        etNew = findViewById(R.id.etNew);
+        bUpdate = findViewById(R.id.bUpdate);
+        hlp = HelperDB.getInstance(this);
     }
 }

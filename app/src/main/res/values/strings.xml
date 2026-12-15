@@ -1,5 +1,62 @@
 <resources>
     <string name="app_name">CarsDB</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- Junction Main Navigation -->
+    <string name="btn_insert_new_car">Insert new car</string>
+    <string name="btn_view_db">View DB</string>
+    <string name="btn_update_db">Update DB</string>
+    <string name="btn_delete_car">Delete car</string>
+
+    <!-- Form Hints and Labels -->
+    <string name="hint_company">Company</string>
+    <string name="hint_model">Model</string>
+    <string name="hint_year">Year</string>
+    <string name="hint_price">Price</string>
+    <string name="btn_insert">Insert</string>
+
+    <!-- Insert Car Messages -->
+    <string name="msg_fill_all_fields">Please fill in all fields</string>
+    <string name="msg_numbers_required">Year and price must be numbers</string>
+    <string name="msg_car_added">Ok, new car added</string>
+
+    <!-- Delete Car -->
+    <string name="hint_car_model_to_delete">Enter car model to delete</string>
+    <string name="btn_delete">Delete car</string>
+    <string name="msg_car_deleted">Car deleted successfully</string>
+    <string name="msg_enter_model">Please enter a car model</string>
+
+    <!-- Update Data -->
+    <string name="title_choose_field_update">Choose fields for update</string>
+    <string name="rb_company">Company</string>
+    <string name="rb_model">Model</string>
+    <string name="rb_year">Year</string>
+    <string name="rb_price">Price</string>
+    <string name="hint_old_data">Old data</string>
+    <string name="hint_new_data">New data</string>
+    <string name="btn_update">Update</string>
+    <string name="msg_data_updated">Data updated successfully</string>
+    <string name="msg_fill_and_select_field">Please fill in fields and select a criterion</string>
+
+    <!-- View Data -->
+    <string name="btn_all">All</string>
+    <string name="btn_by_company">By company</string>
+    <string name="dialog_by_company_title">Write company query</string>
+    <string name="dialog_data_title">Your data:</string>
+    <string name="dialog_delete_item">Delete this item</string>
+    <string name="dialog_update_item">Update this item</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_ok">OK</string>
+    <string name="dialog_deletion_title">Deletion</string>
+    <string name="dialog_confirm_deletion_msg">Are you sure you want to delete this record?</string>
+    <string name="dialog_yes">Yes</string>
+    <string name="dialog_no">No</string>
+    <string name="msg_deleted">Deleted</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Cars Database Notifications</string>
+    <string name="notif_channel_desc">Notifications for CarsDB operations</string>
+    <string name="notif_car_added_title">Car Added</string>
+    <string name="notif_car_deleted_title">Car Deleted</string>
+    <string name="notif_data_updated_title">Data Updated</string>
+    <string name="notif_record_deleted_title">Record Deleted</string>
 </resources>

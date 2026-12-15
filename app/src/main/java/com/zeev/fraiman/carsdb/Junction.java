@@ -1,5 +1,6 @@
 package com.zeev.fraiman.carsdb;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
@@ -8,10 +9,12 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
-import android.view.Menu;
 import android.view.View;
+import android.widget.Toast;
 
 public class Junction extends AppCompatActivity {
+
+    private static final int PERMISSION_REQUEST_CODE = 101;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,11 +23,6 @@ public class Junction extends AppCompatActivity {
 
         NotificationHelper.createNotificationChannel(this);
         checkNotificationPermission();
-
-        if (savedInstanceState != null) {
-            String value = savedInstanceState.getString("key");
-            int count = savedInstanceState.getInt("count");
-        }
     }
 
     private void checkNotificationPermission() {
@@ -32,40 +30,38 @@ public class Junction extends AppCompatActivity {
             if (ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
                     != PackageManager.PERMISSION_GRANTED) {
                 ActivityCompat.requestPermissions(this,
-                        new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS}, PERMISSION_REQUEST_CODE);
             }
         }
     }
 
     @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putString("key", "value");
-        outState.putInt("count", 10);
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == PERMISSION_REQUEST_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Toast.makeText(this, "Notifications permission granted", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     public void goInsert(View view) {
-        Intent go=new Intent(getApplicationContext(), InsertCar.class);
+        Intent go = new Intent(this, InsertCar.class);
         startActivity(go);
     }
 
     public void goView(View view) {
-        Intent go=new Intent(getApplicationContext(), ViewData.class);
+        Intent go = new Intent(this, ViewData.class);
         startActivity(go);
     }
 
     public void goUpdate(View view) {
-        Intent go=new Intent(getApplicationContext(), UpdateData.class);
+        Intent go = new Intent(this, UpdateData.class);
         startActivity(go);
     }
 
     public void goDelete(View view) {
-        Intent go=new Intent(getApplicationContext(), DeleteCarActivity.class);
+        Intent go = new Intent(this, DeleteCarActivity.class);
         startActivity(go);
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        return super.onCreateOptionsMenu(menu);
     }
 }

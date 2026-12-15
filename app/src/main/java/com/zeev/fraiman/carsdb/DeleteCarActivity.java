@@ -10,30 +10,22 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-// מחלקה המייצגת את הפעילות (Activity) למחיקת רכב
 public class DeleteCarActivity extends AppCompatActivity {
 
-    // הגדרת משתנים לרכיבי הממשק (שדה טקסט וכפתור)
     private EditText etCarModelToDelete;
     private Button btnDeleteCar;
-    // משתנה לניהול מסד הנתונים
     private HelperDB helperDB;
 
-    // המתודה הראשית שנקראת כאשר הפעילות נוצרת
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // טעינת קובץ העיצוב (XML) של המסך
         setContentView(R.layout.activity_delete_car);
 
-        // קישור המשתנים לרכיבים הגרפיים בקובץ ה-XML לפי המזהה שלהם
         etCarModelToDelete = findViewById(R.id.etCarModelToDelete);
         btnDeleteCar = findViewById(R.id.btnDeleteCar);
 
-        // יצירת מופע של מחלקת העזר למסד הנתונים
-        helperDB = new HelperDB(this);
+        helperDB = HelperDB.getInstance(this);
 
-        // הגדרת מאזין ללחיצה על כפתור המחיקה
         btnDeleteCar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -49,12 +41,14 @@ public class DeleteCarActivity extends AppCompatActivity {
                             mainHandler.post(new Runnable() {
                                 @Override
                                 public void run() {
-                                    Toast.makeText(DeleteCarActivity.this, "הרכב נמחק בהצלחה", Toast.LENGTH_SHORT).show();
+                                    if (isFinishing() || isDestroyed()) return;
+
+                                    Toast.makeText(DeleteCarActivity.this, R.string.msg_car_deleted, Toast.LENGTH_SHORT).show();
                                     etCarModelToDelete.setText("");
 
                                     NotificationHelper.sendNotification(
                                             DeleteCarActivity.this,
-                                            "Car Deleted",
+                                            getString(R.string.notif_car_deleted_title),
                                             "Car model \"" + model + "\" removed from database"
                                     );
                                 }
@@ -62,7 +56,7 @@ public class DeleteCarActivity extends AppCompatActivity {
                         }
                     }).start();
                 } else {
-                    Toast.makeText(DeleteCarActivity.this, "אנא הכנס דגם רכב", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(DeleteCarActivity.this, R.string.msg_enter_model, Toast.LENGTH_SHORT).show();
                 }
             }
         });

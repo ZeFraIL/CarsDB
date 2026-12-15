@@ -1,86 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center_horizontal"
-    android:background="#F4D7AC"
+    android:fillViewport="true"
     tools:context=".UpdateData">
 
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:layout_marginTop="30dp"
-        android:textSize="25dp"
-        android:text="Choose fiels for update" />
-
-    <RadioGroup
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="40dp"
-        android:background="#FFFFFF"
-        android:padding="20dp"
-        android:gravity="center">
-
-        <RadioButton
-            android:id="@+id/rbCompany"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Company" />
-
-        <RadioButton
-        android:id="@+id/rbModel"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Model" />
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
 
-        <RadioButton
-            android:id="@+id/rbYear"
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="@string/title_choose_field_update"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Year" />
+            android:layout_marginTop="24dp">
 
-        <RadioButton
-            android:id="@+id/rbPrice"
+            <RadioButton
+                android:id="@+id/rbCompany"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/rb_company" />
+
+            <RadioButton
+                android:id="@+id/rbModel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/rb_model" />
+
+            <RadioButton
+                android:id="@+id/rbYear"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/rb_year" />
+
+            <RadioButton
+                android:id="@+id/rbPrice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/rb_price" />
+
+        </RadioGroup>
+
+        <EditText
+            android:id="@+id/etOld"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Price" />
+            android:layout_marginTop="24dp"
+            android:hint="@string/hint_old_data"
+            android:inputType="textCapWords"
+            android:minHeight="48dp" />
 
-    </RadioGroup>
+        <EditText
+            android:id="@+id/etNew"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="@string/hint_new_data"
+            android:inputType="textCapWords"
+            android:minHeight="48dp" />
 
-    <EditText
-        android:id="@+id/etOld"
-        android:layout_width="300dp"
-        android:layout_height="wrap_content"
-        android:ems="10"
-        android:inputType="textPersonName"
-        android:background="#FFFFFF"
-        android:padding="6dp"
-        android:layout_marginTop="30dp"
-        android:hint="Old data" />
+        <Button
+            android:id="@+id/bUpdate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/btn_update" />
 
-    <EditText
-        android:id="@+id/etNew"
-        android:layout_width="300dp"
-        android:layout_height="wrap_content"
-        android:ems="10"
-        android:inputType="textPersonName"
-        android:background="#FFFFFF"
-        android:padding="6dp"
-        android:layout_marginTop="30dp"
-        android:hint="New data" />
-
-    <Button
-        android:id="@+id/bUpdate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:padding="10dp"
-        android:layout_marginTop="15dp"
-        android:text="Update" />
-
-
-</LinearLayout>
+    </LinearLayout>
+</ScrollView>

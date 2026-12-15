@@ -8,7 +8,9 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 import java.util.ArrayList;
 
-class HelperDB extends SQLiteOpenHelper {
+public class HelperDB extends SQLiteOpenHelper {
+
+    private static HelperDB instance;
 
     public static final String DB_FILE = "all_cars.db";
 
@@ -19,32 +21,31 @@ class HelperDB extends SQLiteOpenHelper {
     public static final String YEAR = "Year";
     public static final String PRICE = "Price";
 
-    public static final String USERS = "Users";
-    public static final String USER_ID = "User_id";
-    public static final String USER_NAME = "User_name";
+    private HelperDB(Context context) {
+        super(context.getApplicationContext(), DB_FILE, null, 3);
+    }
 
-    public HelperDB(Context context) {
-        super(context, DB_FILE, null, 3);
+    public static synchronized HelperDB getInstance(Context context) {
+        if (instance == null) {
+            instance = new HelperDB(context);
+        }
+        return instance;
     }
 
     @Override
     public void onCreate(SQLiteDatabase db) {
         String st = "CREATE TABLE IF NOT EXISTS " + TABLE_CARS + " ( "
-                + CODE + " TEXT, "
+                + CODE + " TEXT PRIMARY KEY, "
                 + COMPANY + " TEXT, "
                 + MODEL + " TEXT, "
                 + YEAR + " INTEGER, "
                 + PRICE + " REAL);";
         db.execSQL(st);
-        String st2 = "CREATE TABLE IF NOT EXISTS " + USERS + " ( "
-                + USER_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " + USER_NAME + " TEXT);";
-        db.execSQL(st2);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_CARS);
-        db.execSQL("DROP TABLE IF EXISTS " + USERS);
         onCreate(db);
     }
 
@@ -56,7 +57,7 @@ class HelperDB extends SQLiteOpenHelper {
             cv.put(MODEL, car.getModel());
             cv.put(YEAR, car.getYear());
             cv.put(PRICE, car.getPrice());
-            db.insert(TABLE_CARS, null, cv);
+            db.insertWithOnConflict(TABLE_CARS, null, cv, SQLiteDatabase.CONFLICT_REPLACE);
         }
     }
 
@@ -64,6 +65,28 @@ class HelperDB extends SQLiteOpenHelper {
         ArrayList<Car> arrayList = new ArrayList<>();
         try (SQLiteDatabase db = getReadableDatabase();
              Cursor c = db.query(TABLE_CARS, null, null, null, null, null, null)) {
+
+            if (c != null && c.moveToFirst()) {
+                do {
+                    String code = c.getString(c.getColumnIndexOrThrow(CODE));
+                    String company = c.getString(c.getColumnIndexOrThrow(COMPANY));
+                    String model = c.getString(c.getColumnIndexOrThrow(MODEL));
+                    int year = c.getInt(c.getColumnIndexOrThrow(YEAR));
+                    double price = c.getDouble(c.getColumnIndexOrThrow(PRICE));
+
+                    Car car = new Car(code, company, model, year, price);
+                    arrayList.add(car);
+                } while (c.moveToNext());
+            }
+        }
+        return arrayList;
+    }
+
+    public ArrayList<Car> getCarsByCompany(String companyQuery) {
+        ArrayList<Car> arrayList = new ArrayList<>();
+        try (SQLiteDatabase db = getReadableDatabase();
+             Cursor c = db.query(TABLE_CARS, null, COMPANY + " LIKE ?",
+                     new String[]{"%" + companyQuery + "%"}, null, null, null)) {
 
             if (c != null && c.moveToFirst()) {
                 do {
@@ -90,18 +113,6 @@ class HelperDB extends SQLiteOpenHelper {
     public void deleteByModel(String model) {
         try (SQLiteDatabase db = getWritableDatabase()) {
             db.delete(TABLE_CARS, MODEL + " = ?", new String[]{model});
-        }
-    }
-
-    public void deleteByCompanyAndYearBefore2010(String company) {
-        try (SQLiteDatabase db = getWritableDatabase()) {
-            db.delete(TABLE_CARS, COMPANY + " = ? AND " + YEAR + " < 2010", new String[]{company});
-        }
-    }
-
-    public void deleteByPriceGreaterThan2000() {
-        try (SQLiteDatabase db = getWritableDatabase()) {
-            db.delete(TABLE_CARS, PRICE + " > 2000", null);
         }
     }
 

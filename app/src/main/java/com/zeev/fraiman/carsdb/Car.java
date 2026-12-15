@@ -1,6 +1,6 @@
 package com.zeev.fraiman.carsdb;
 
-class Car {
+public class Car {
     private String code;
     private String company;
     private String model;
@@ -57,6 +57,6 @@ class Car {
 
     @Override
     public String toString() {
-        return ""+company + " (" + model + ")\nfrom " + year +"\n"+ (int)price*1000;
+        return company + " (" + model + ")\nYear: " + year + "\nPrice: $" + price;
     }
 }
