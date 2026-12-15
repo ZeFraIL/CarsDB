@@ -1,11 +1,13 @@
 <resources>
     <string name="app_name">CarsDB</string>
+    <string name="cd_app_logo">CarsDB application logo</string>
 
     <!-- Junction Main Navigation -->
     <string name="btn_insert_new_car">Insert new car</string>
     <string name="btn_view_db">View DB</string>
     <string name="btn_update_db">Update DB</string>
     <string name="btn_delete_car">Delete car</string>
+    <string name="btn_load_sample_cars">Load sample cars</string>
 
     <!-- Form Hints and Labels -->
     <string name="hint_company">Company</string>
@@ -59,4 +61,13 @@
     <string name="notif_car_deleted_title">Car Deleted</string>
     <string name="notif_data_updated_title">Data Updated</string>
     <string name="notif_record_deleted_title">Record Deleted</string>
+    <string name="notif_sample_loaded_title">Sample Cars Loaded</string>
+    <string name="notif_sample_loaded_msg">%1$d sample cars imported into the database</string>
+
+    <!-- Sample Data Import -->
+    <string name="dialog_load_sample_title">Load sample cars</string>
+    <string name="dialog_load_sample_empty_msg">The database is empty. Would you like to load 10 sample cars from the built-in file?</string>
+    <string name="dialog_load_sample_msg">Would you like to load 10 sample cars from the built-in file into the database?</string>
+    <string name="msg_sample_cars_loaded">Loaded %1$d sample cars into the database</string>
+    <string name="msg_sample_cars_error">Error loading sample cars</string>
 </resources>

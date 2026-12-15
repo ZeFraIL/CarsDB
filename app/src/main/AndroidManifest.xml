@@ -14,7 +14,9 @@
         <activity android:name=".ViewData" />
         <activity android:name=".InsertCar" />
         <activity android:name=".DeleteCarActivity" />
-        <activity android:name=".Junction"
+        <activity android:name=".Junction" />
+        <activity
+            android:name=".SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

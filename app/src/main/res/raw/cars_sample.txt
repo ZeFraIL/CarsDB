@@ -1,0 +1,10 @@
+sample_01,Toyota,Corolla,2022,21500
+sample_02,Honda,Civic,2021,22800
+sample_03,Mazda,Mazda3,2023,24900
+sample_04,Hyundai,Elantra,2022,20900
+sample_05,Kia,Sportage,2023,29500
+sample_06,Ford,Focus,2020,18400
+sample_07,Volkswagen,Golf,2021,25200
+sample_08,BMW,320i,2022,41000
+sample_09,Tesla,Model 3,2023,43500
+sample_10,Subaru,Impreza,2021,21900

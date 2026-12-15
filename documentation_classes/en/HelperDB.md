@@ -31,6 +31,16 @@
 * **Parameters:** `Car car`
 * **Purpose:** Inserts a `Car` record into the database using `CONFLICT_REPLACE` on the primary key (`CODE`).
 
+### Method: addCars
+* **Type:** public
+* **Parameters:** `List<Car> cars`
+* **Purpose:** Batch-inserts a list of `Car` objects inside a single SQLite transaction (`beginTransaction` / `setTransactionSuccessful` / `endTransaction`) with `CONFLICT_REPLACE` to avoid duplicates.
+
+### Method: getCarsCount
+* **Type:** public
+* **Returns:** `int`
+* **Purpose:** Returns the total number of rows in the `Cars` table (`SELECT COUNT(*)`), used to check whether the database is empty.
+
 ### Method: getCarsByCompany
 * **Type:** public
 * **Returns:** `ArrayList<Car>`

@@ -19,7 +19,9 @@
 
 ## 📌 Application Requirements
 **Functional Requirements:**
+• Startup splash screen (`SplashActivity`) displaying `res/drawable/logo.png` and automatically transitioning to `Junction` after 4 seconds.  
 • Adding a new car with automatic UUID code generation.  
+• Importing 10 sample cars from the built-in `res/raw/cars_sample.txt` file via confirmation dialog (auto-prompted when the DB is empty and available anytime via button).  
 • Viewing the complete database list and filtering cars by company/brand.  
 • Deleting a specific record with confirmation and status notification.  
 • Updating existing fields with targeted criteria.  
@@ -43,7 +45,7 @@
 ---
 
 ## 🧩 UML Diagram
-`[Junction] -> [InsertCar | ViewData | UpdateData | DeleteCarActivity]`  
+`[SplashActivity (4s)] -> [Junction] -> [InsertCar | ViewData | UpdateData | DeleteCarActivity]`  
 `[Activities] -> [HelperDB (Singleton)] -> [SQLite Database]`  
 `[HelperDB] <-> [Car]`  
 `[Activities] -> [NotificationHelper] -> [Android System Notifications]`
@@ -54,11 +56,11 @@
 
 ### 📌 Class: Junction
 **Role:** Main Menu and navigation hub.  
-**Responsibility:** Module navigation, notification channel setup, and handling `POST_NOTIFICATIONS` runtime permission responses in `onRequestPermissionsResult`.  
+**Responsibility:** Module navigation, notification channel setup, handling `POST_NOTIFICATIONS` runtime permission responses in `onRequestPermissionsResult`, and importing 10 sample cars from `res/raw/cars_sample.txt` via `AlertDialog` (auto-prompt on empty DB and manual button).  
 
 ### 📌 Class: HelperDB (Singleton)
 **Role:** Data Layer.  
-**Responsibility:** Database connection management (`all_cars.db`), providing `addCar`, `allData`, `getCarsByCompany`, `deleteByCode`, `deleteByModel`, and `updateCarField` methods.
+**Responsibility:** Database connection management (`all_cars.db`), providing `addCar`, `addCars` (transactional batch insert), `getCarsCount`, `allData`, `getCarsByCompany`, `deleteByCode`, `deleteByModel`, and `updateCarField` methods.
 
 ### 📌 Class: NotificationHelper
 **Role:** Notification Helper Layer.  

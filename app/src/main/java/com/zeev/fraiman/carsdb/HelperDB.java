@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class HelperDB extends SQLiteOpenHelper {
 
@@ -59,6 +60,36 @@ public class HelperDB extends SQLiteOpenHelper {
             cv.put(PRICE, car.getPrice());
             db.insertWithOnConflict(TABLE_CARS, null, cv, SQLiteDatabase.CONFLICT_REPLACE);
         }
+    }
+
+    public void addCars(List<Car> cars) {
+        try (SQLiteDatabase db = getWritableDatabase()) {
+            db.beginTransaction();
+            try {
+                for (Car car : cars) {
+                    ContentValues cv = new ContentValues();
+                    cv.put(CODE, car.getCode());
+                    cv.put(COMPANY, car.getCompany());
+                    cv.put(MODEL, car.getModel());
+                    cv.put(YEAR, car.getYear());
+                    cv.put(PRICE, car.getPrice());
+                    db.insertWithOnConflict(TABLE_CARS, null, cv, SQLiteDatabase.CONFLICT_REPLACE);
+                }
+                db.setTransactionSuccessful();
+            } finally {
+                db.endTransaction();
+            }
+        }
+    }
+
+    public int getCarsCount() {
+        try (SQLiteDatabase db = getReadableDatabase();
+             Cursor c = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_CARS, null)) {
+            if (c != null && c.moveToFirst()) {
+                return c.getInt(0);
+            }
+        }
+        return 0;
     }
 
     public ArrayList<Car> allData() {
